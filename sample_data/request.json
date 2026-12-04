@@ -1,0 +1,14 @@
+{
+  "id": "opening-request",
+  "text": "撑条",
+  "at": 1790003900,
+  "start": 1790004400,
+  "stop": 1790008100,
+  "filters": {
+    "length_cm": 90,
+    "stitch": "binding",
+    "max_delta": 220,
+    "material": "linen"
+  },
+  "limit": 4
+}

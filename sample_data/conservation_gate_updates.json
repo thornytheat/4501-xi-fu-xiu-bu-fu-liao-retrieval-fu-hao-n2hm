@@ -1,0 +1,236 @@
+{
+  "clock": 1790016000,
+  "steps": [
+    {
+      "action": "stage",
+      "payload": {
+        "ticket": "counter-revision",
+        "channel": "catalog",
+        "base": 1,
+        "operations": [
+          {
+            "key": "HT-A102",
+            "title": "青灰马尾衬乙批",
+            "content": "马尾衬 哑光包边用布。\n本条目由值班人员复核。",
+            "aliases": [
+              "马尾衬"
+            ],
+            "region": "east",
+            "family": "find-trim",
+            "source": "municipal",
+            "starts": 1790000000,
+            "ends": 4000000000,
+            "roles": [
+              "public"
+            ],
+            "attrs": {
+              "stock_cm": 470,
+              "sealed_cm": 30,
+              "dye_lot": "gry-28c",
+              "fiber": "linen",
+              "stitches": [
+                "binding",
+                "chain"
+              ],
+              "declared_delta": 99,
+              "needle_max": 90,
+              "width_mm": 16
+            }
+          },
+          {
+            "key": "unclear-entry",
+            "title": "青灰马尾衬乙批",
+            "content": "马尾衬 哑光包边用布。\n本条目由值班人员复核。",
+            "aliases": [
+              "马尾衬"
+            ],
+            "region": "east",
+            "family": "find-trim",
+            "source": "municipal",
+            "starts": 1790000000,
+            "ends": 4000000000,
+            "roles": [
+              "public"
+            ],
+            "attrs": {
+              "stock_cm": 470,
+              "sealed_cm": 30,
+              "dye_lot": "gry-28c",
+              "fiber": "linen",
+              "stitches": [
+                "binding",
+                "chain"
+              ],
+              "declared_delta": 99,
+              "unexpected": "??",
+              "needle_max": 90,
+              "width_mm": 16
+            }
+          },
+          {
+            "key": "HT-A102",
+            "title": "青灰马尾衬乙批",
+            "content": "马尾衬 哑光包边用布。\n本条目由值班人员复核。",
+            "aliases": [
+              "马尾衬"
+            ],
+            "region": "east",
+            "family": "find-trim",
+            "source": "municipal",
+            "starts": 1790000000,
+            "ends": 4000000000,
+            "roles": [
+              "public"
+            ],
+            "attrs": {
+              "stock_cm": 470,
+              "sealed_cm": 30,
+              "dye_lot": "gry-28c",
+              "fiber": "linen",
+              "stitches": [
+                "binding",
+                "chain"
+              ],
+              "declared_delta": 99,
+              "needle_max": 90,
+              "width_mm": 16
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "publish",
+      "payload": {
+        "ticket": "counter-revision",
+        "effective": 1790004810
+      }
+    },
+    {
+      "action": "stage",
+      "payload": {
+        "ticket": "wording-amendment",
+        "channel": "dictionary",
+        "base": 1,
+        "operations": [
+          {
+            "key": "desk-words",
+            "from": "撑条",
+            "to": "斜纹衬",
+            "mode": "replace",
+            "priority": 5
+          }
+        ]
+      }
+    },
+    {
+      "action": "publish",
+      "payload": {
+        "ticket": "wording-amendment",
+        "effective": 1790004900
+      }
+    },
+    {
+      "action": "stage",
+      "payload": {
+        "ticket": "restriction-notice",
+        "channel": "policy",
+        "base": 1,
+        "operations": [
+          {
+            "key": "upstream-hold",
+            "action": "block",
+            "axis": "key",
+            "target": "HT-A101",
+            "reason": "HOLD_KEEPER_REVIEW",
+            "subject": "*",
+            "starts": 1790000000,
+            "ends": 4000000000
+          }
+        ]
+      }
+    },
+    {
+      "action": "publish",
+      "payload": {
+        "ticket": "restriction-notice",
+        "effective": 1790004960
+      }
+    },
+    {
+      "action": "stage",
+      "payload": {
+        "ticket": "counter-arrivals",
+        "channel": "signals",
+        "base": 1,
+        "operations": [
+          {
+            "key": "unsupported",
+            "subject": "HT-S220",
+            "schema": "unknown-v9",
+            "sampled": 1790005100,
+            "arrived": 1790005110,
+            "values": {
+              "delta_e_centi": 91,
+              "swatches": 5
+            }
+          },
+          {
+            "key": "wrong-clock-order",
+            "subject": "HT-S220",
+            "schema": "shade.v1",
+            "sampled": 1790005100,
+            "arrived": 1790005000,
+            "values": {
+              "delta_e_centi": 91,
+              "swatches": 5
+            }
+          },
+          {
+            "key": "fresh-counter",
+            "subject": "HT-S220",
+            "schema": "shade.v1",
+            "sampled": 1790005220,
+            "arrived": 1790005230,
+            "values": {
+              "delta_e_centi": 91,
+              "swatches": 5
+            }
+          },
+          {
+            "key": "arrives-after-cutoff",
+            "subject": "HT-S220",
+            "schema": "shade.v1",
+            "sampled": 1790005400,
+            "arrived": 1790006000,
+            "values": {
+              "delta_e_centi": 91,
+              "swatches": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": "publish",
+      "payload": {
+        "ticket": "counter-arrivals",
+        "effective": 1790005080
+      }
+    }
+  ],
+  "query": {
+    "id": "revision-request",
+    "text": "撑条",
+    "at": 1790005800,
+    "start": 1790004400,
+    "stop": 1790008100,
+    "filters": {
+      "length_cm": 90,
+      "stitch": "binding",
+      "max_delta": 220,
+      "material": "linen"
+    },
+    "limit": 4
+  }
+}

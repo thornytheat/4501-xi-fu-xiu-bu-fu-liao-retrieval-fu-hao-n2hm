@@ -1,0 +1,250 @@
+{
+  "effective": 1790000000,
+  "reader": {
+    "name": "service-desk",
+    "roles": [
+      "public"
+    ]
+  },
+  "catalog": [
+    {
+      "key": "HT-A101",
+      "title": "炭黑马尾衬甲批",
+      "content": "马尾衬 包边 连缀 均可领用。",
+      "aliases": [
+        "马尾衬"
+      ],
+      "region": "east",
+      "family": "find-trim",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "stock_cm": 650,
+        "sealed_cm": 30,
+        "dye_lot": "blk-16a",
+        "fiber": "linen",
+        "stitches": [
+          "binding",
+          "chain"
+        ],
+        "declared_delta": 120,
+        "needle_max": 90,
+        "width_mm": 16
+      }
+    },
+    {
+      "key": "HT-A102",
+      "title": "青灰马尾衬乙批",
+      "content": "马尾衬 哑光包边用布。",
+      "aliases": [
+        "马尾衬"
+      ],
+      "region": "east",
+      "family": "find-trim",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "stock_cm": 470,
+        "sealed_cm": 30,
+        "dye_lot": "gry-28c",
+        "fiber": "linen",
+        "stitches": [
+          "binding",
+          "chain"
+        ],
+        "declared_delta": 99,
+        "needle_max": 90,
+        "width_mm": 16
+      }
+    },
+    {
+      "key": "HT-S220",
+      "title": "旧色斜纹衬窄幅",
+      "content": "斜纹衬用于包边时须先缩洗。",
+      "aliases": [
+        "斜纹衬"
+      ],
+      "region": "east",
+      "family": "find-trim",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "stock_cm": 650,
+        "sealed_cm": 30,
+        "dye_lot": "fade-52",
+        "fiber": "linen",
+        "stitches": [
+          "binding",
+          "chain"
+        ],
+        "declared_delta": 165,
+        "needle_max": 90,
+        "width_mm": 16
+      }
+    },
+    {
+      "key": "HT-P121",
+      "title": "粘合立领衬丙批",
+      "content": "马尾衬 工坊比选样卡。",
+      "aliases": [
+        "马尾衬"
+      ],
+      "region": "east",
+      "family": "find-trim",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "stock_cm": 650,
+        "sealed_cm": 30,
+        "dye_lot": "blk-16p",
+        "fiber": "polyester",
+        "stitches": [
+          "binding",
+          "chain"
+        ],
+        "declared_delta": 120,
+        "needle_max": 90,
+        "width_mm": 16
+      }
+    },
+    {
+      "key": "HT-L219",
+      "title": "细丝亚麻薄卷",
+      "content": "原批余量有限，仅可取样。",
+      "aliases": [
+        "马尾衬"
+      ],
+      "region": "east",
+      "family": "find-trim",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "stock_cm": 58,
+        "sealed_cm": 20,
+        "dye_lot": "flax-97",
+        "fiber": "linen",
+        "stitches": [
+          "binding",
+          "chain"
+        ],
+        "declared_delta": 120,
+        "needle_max": 90,
+        "width_mm": 16
+      }
+    },
+    {
+      "key": "HT-M133",
+      "title": "袋口原色织带",
+      "content": "仅连缀，不用于高应力包边。",
+      "aliases": [
+        "马尾衬"
+      ],
+      "region": "east",
+      "family": "find-trim",
+      "source": "municipal",
+      "starts": 1790000000,
+      "ends": 4000000000,
+      "roles": [
+        "public"
+      ],
+      "attrs": {
+        "stock_cm": 650,
+        "sealed_cm": 30,
+        "dye_lot": "flt-12",
+        "fiber": "linen",
+        "stitches": [
+          "chain"
+        ],
+        "declared_delta": 120,
+        "needle_max": 90,
+        "width_mm": 16
+      }
+    }
+  ],
+  "dictionary": [
+    {
+      "key": "desk-words",
+      "from": "撑条",
+      "to": "马尾衬",
+      "mode": "replace",
+      "priority": 5
+    },
+    {
+      "key": "general-note",
+      "from": "查一查",
+      "to": "马尾衬",
+      "mode": "expand",
+      "priority": 1
+    }
+  ],
+  "policy": [],
+  "signals": [
+    {
+      "key": "0-original",
+      "subject": "HT-A101",
+      "schema": "shade.v1",
+      "sampled": 1790003500,
+      "arrived": 1790003510,
+      "values": {
+        "delta_e_centi": 19,
+        "swatches": 4
+      }
+    },
+    {
+      "key": "1-original",
+      "subject": "HT-A102",
+      "schema": "shade.v1",
+      "sampled": 1790003500,
+      "arrived": 1790003510,
+      "values": {
+        "delta_e_centi": 65,
+        "swatches": 3
+      }
+    },
+    {
+      "key": "2-original",
+      "subject": "HT-S220",
+      "schema": "shade.v1",
+      "sampled": 1790003500,
+      "arrived": 1790003510,
+      "values": {
+        "delta_e_centi": 91,
+        "swatches": 5
+      }
+    }
+  ],
+  "query": {
+    "id": "opening-request",
+    "text": "撑条",
+    "at": 1790003900,
+    "start": 1790004400,
+    "stop": 1790008100,
+    "filters": {
+      "length_cm": 90,
+      "stitch": "binding",
+      "max_delta": 220,
+      "material": "linen"
+    },
+    "limit": 4
+  }
+}

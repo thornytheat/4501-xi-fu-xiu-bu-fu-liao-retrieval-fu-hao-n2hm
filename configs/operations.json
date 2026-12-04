@@ -1,0 +1,96 @@
+{
+  "intent": "find-trim",
+  "attributes": {
+    "stock_cm": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "sealed_cm": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "dye_lot": {
+      "type": "text"
+    },
+    "fiber": {
+      "type": "text"
+    },
+    "stitches": {
+      "type": "set"
+    },
+    "declared_delta": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "needle_max": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "width_mm": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    }
+  },
+  "filters": {
+    "length_cm": {
+      "type": "number",
+      "min": 1,
+      "max": 40000
+    },
+    "stitch": {
+      "type": "text"
+    },
+    "max_delta": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "material": {
+      "type": "text"
+    },
+    "cuts": {
+      "type": "number",
+      "min": 1,
+      "max": 120
+    },
+    "single_roll": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "needle_grade": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    },
+    "min_width_mm": {
+      "type": "number",
+      "min": 0,
+      "max": 1000000000000
+    }
+  },
+  "schemas": {
+    "shade.v1": {
+      "delta_e_centi": [
+        0,
+        600
+      ],
+      "swatches": [
+        0,
+        24
+      ]
+    }
+  },
+  "channels": {
+    "weave": 0.5,
+    "swatch": 0.8
+  },
+  "result": "trim_lots",
+  "signal_ttl": 2400,
+  "confidential": false
+}
