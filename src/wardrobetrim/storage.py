@@ -227,6 +227,7 @@ class Ledger:
     def receipt(self, identifier):
         return self.document('handled', identifier)
 
-    def put_receipt(self, identifier, audience, request, live, body, clock):
-        packed = dict(audience=audience, requested=request, live_fingerprint=live, body=canonical(body), issued=clock)
+    def put_receipt(self, identifier, audience, request, live, body, clock, *, plan=None, window=None, request_body=None):
+        packed = dict(audience=audience, requested=request, live_fingerprint=live, body=canonical(body), issued=clock,
+                      plan=plan, window=window, request_body=canonical(request_body) if request_body is not None else None)
         self.read('INSERT INTO handled VALUES(?,?)', identifier, canonical(packed))

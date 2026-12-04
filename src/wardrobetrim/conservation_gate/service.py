@@ -2,11 +2,19 @@ from ..storage import Projection, amend_rows, fingerprint
 from .eligibility import AccessMatrix, GateResult, encode
 
 
+def shortest_piece(facets):
+    explicit = facets.get('lengths_cm')
+    if explicit:
+        return min(int(value) for value in explicit)
+    return int(facets.get('length_cm', 0))
+
+
 def domain_limit(item, card, request):
     required = request.facets.get('stitch')
     if required and required not in item['stitches']:
         return 'STITCH_MISMATCH'
-    if item['stock_cm'] - item['sealed_cm'] < request.facets.get('length_cm', 0):
+    shortest = shortest_piece(request.facets)
+    if item['stock_cm'] - item['sealed_cm'] < shortest:
         return 'ROLL_REMAINDER'
     allowed = request.facets.get('material')
     if allowed and item['fiber'] != allowed:

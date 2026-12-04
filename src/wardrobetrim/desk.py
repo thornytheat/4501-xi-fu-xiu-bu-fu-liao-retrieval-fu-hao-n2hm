@@ -85,7 +85,8 @@ class SearchDesk:
         with self.repository.transaction(write=True) as state:
             actual = editions_at(state, job.server_time)
             verified = self.binding(actual, job.server_time, reader)
-            retry = receipts.retry(state, job.identifier, job.raw, job.reader, verified)
+            retry = receipts.retry(state, job.identifier, job.raw, job.reader, verified,
+                                   lambda raw: self.plan_for(state, raw, job.reader))
             if retry is not None:
                 return retry
             result = self.calculate(state, job, actual, verified)
@@ -107,9 +108,21 @@ class SearchDesk:
         selected = decide(recalled, request, learned, self.config, job.reader)
         return receipts.payload(job.identifier, request, versions, verified, access, recalled, learned, selected, self.config)
 
+    def plan_for(self, state, raw, reader):
+        """Re-rank the same repair order against the registers now in force."""
+        fields = record(raw)
+        observed = self.observe_clock()
+        job = Job(fields, receipts.request_key(fields), observed, observed, reader,
+                  fields.get('prior') if isinstance(fields.get('prior'), str) else None)
+        actual = editions_at(state, observed)
+        checked = self.binding(actual, observed, reader)
+        result = self.calculate(state, job, actual, checked)
+        return (result.get('pickup') or {}).get('cut_plan')
+
     def receipt(self, identifier, reader=Reader()):
         timestamp = self.observe_clock()
         with self.repository.transaction(read=True) as state:
             known = editions_at(state, timestamp)
             validity = self.binding(known, timestamp, reader)
-            return receipts.readback(state, identifier, reader, validity)
+            return receipts.readback(state, identifier, reader, validity,
+                                     lambda raw: self.plan_for(state, raw, reader))

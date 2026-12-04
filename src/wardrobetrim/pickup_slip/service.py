@@ -1,8 +1,10 @@
 from dataclasses import dataclass, field
-from hashlib import sha256
 import json
-from ..storage import Fault, canonical, fingerprint
-from .audit import Validated, load, owner_hash, previous, retry, versions
+
+from ..allotment.selection import pick_bundle, plan_identity, requested_lengths
+from ..storage import Fault, fingerprint
+from .audit import (outcome_marker, owner_hash, previous, readback as _readback, retry as _retry,
+                    verify_content, window_digest)
 from .contracts import Binding, request_key
 
 
@@ -29,7 +31,7 @@ def phase_statistics(gates, discovery, reading, settings):
     values = {}
     for measure in reading.values():
         name = (measure[0] if isinstance(measure, tuple) else measure).source
-        values[name] = values.get(name,0) + 1
+        values[name] = values.get(name, 0) + 1
     passage['observation_sources'] = values
     return passage
 
@@ -44,36 +46,39 @@ def payload(key, demand, phases, live, gates, retrieved, measures, decision, set
     return Slip(key, demand, result, live, summary).materialize(phases, items, view)
 
 
-def outcome_marker(ticket):
-    values = (ticket['trim_lots'], ticket.get('answer'), ticket['live_binding'], ticket['query'], ticket['decision'])
-    framed = canonical(values).encode()
-    return sha256(b'\x01' + framed).hexdigest()
-
-
 def persist(ledger, identifier, raw, actor, active, body, receipt_at):
     check = outcome_marker(body)
     body['trace'] = dict(form='trim_lots', issued_at=receipt_at, result_digest=check)
-    ledger.put_receipt(identifier, owner_hash(actor), fingerprint(raw), active.digest(), body, receipt_at)
+    plan = plan_identity(body['pickup']['cut_plan']) if body.get('pickup') else ''
+    ledger.put_receipt(identifier, owner_hash(actor), fingerprint(raw), active.digest(), body, receipt_at,
+                       plan=plan, window=window_digest(active), request_body=raw)
     return body
 
 
-def readback(ledger, name, reader, active):
-    document = Validated(reader, active).receipt(ledger, name)
-    content = json.loads(document['body'])
-    stamped = content.get('trace') or {}
-    if stamped.get('result_digest') != outcome_marker(content):
-        raise Fault('RECEIPT_MISMATCH', '这张回执的裁决摘要与已存数据不符', 409)
-    return content
+def readback(ledger, name, reader, active, recompute=None):
+    return _readback(ledger, name, reader, active, recompute)
 
 
-from ..allotment.service import pick_bundle
+def retry(ledger, identifier, raw, reader, binding, recompute=None):
+    return _retry(ledger, identifier, raw, reader, binding, recompute)
+
+
+def versions(editions, stamp):
+    from .audit import versions as render
+    return render(editions, stamp)
 
 
 def present(decision, demand, settings):
     stock = [offer.summary() for offer in decision.offers]
-    issue_lengths = [item['detail']['issue_cm'] for item in stock]
-    return stock, {'pickup': {'offered_lots': len(stock), 'cut_plan': pick_bundle(decision.offers, demand.facets.get('cuts', 2), demand.facets.get('length_cm', 20)), 'alternatives_share_unit': 'cm',
-                              'requested_cm': issue_lengths[0] if issue_lengths else demand.facets.get('length_cm', 20)}}
+    lengths = requested_lengths(demand.facets)
+    plan = pick_bundle(decision.offers, lengths) if lengths else None
+    return stock, {'pickup': {
+        'offered_lots': len(stock),
+        'cut_plan': plan,
+        'cut_lengths_cm': list(lengths),
+        'alternatives_share_unit': 'cm',
+        'requested_cm': sum(lengths) if lengths else 0,
+    }}
 
 
 def document_details(result, request, settings):
@@ -90,6 +95,7 @@ def document_details(result, request, settings):
     return {
         'region': request.region,
         'requested_length_cm': request.facets.get('length_cm'),
+        'requested_lengths_cm': list(requested_lengths(request.facets)),
         'valid_bounds': [request.start, request.stop],
         'issues': entries,
     }

@@ -68,6 +68,7 @@ class WorkshopFilters:
     max_delta: int | None = None
     material: str | None = None
     cuts: int | None = None
+    lengths_cm: tuple[int, ...] | None = None
     single_roll: int | None = None
     needle_grade: int | None = None
     min_width_mm: int | None = None
@@ -84,6 +85,8 @@ class WorkshopFilters:
             selected['material'] = self.material
         if self.cuts is not None:
             selected['cuts'] = self.cuts
+        if self.lengths_cm is not None:
+            selected['lengths_cm'] = self.lengths_cm
         if self.single_roll is not None:
             selected['single_roll'] = self.single_roll
         if self.needle_grade is not None:
@@ -95,7 +98,7 @@ class WorkshopFilters:
 
 def interpret_filters(value, blueprint):
     submitted = record(value)
-    extras = set(submitted).difference(('length_cm', 'stitch', 'max_delta', 'material', 'cuts', 'single_roll', 'needle_grade', 'min_width_mm',))
+    extras = set(submitted).difference(('length_cm', 'stitch', 'max_delta', 'material', 'cuts', 'lengths_cm', 'single_roll', 'needle_grade', 'min_width_mm',))
     if extras:
         raise Fault('UNKNOWN_FILTER', '未登记的筛选项：' + '、'.join(sorted(extras)))
     filters = {}
@@ -105,6 +108,12 @@ def interpret_filters(value, blueprint):
         value = submitted[name]
         if entry['type'] == 'number':
             filters[name] = integer(value, name, entry.get('min', 0), entry.get('max', 10**7))
+        elif entry['type'] == 'list':
+            items = sequence(value, name, entry.get('size', 120))
+            chosen = tuple(integer(item, name, entry.get('min', 0), entry.get('max', 10**7)) for item in items)
+            if not chosen:
+                raise Fault('BAD_FIELD', f'{name} 至少列出一段原长')
+            filters[name] = chosen
         elif entry['type'] == 'set':
             filters[name] = tuple(dict.fromkeys(normalize(string(item, name)) for item in sequence(value, name, 12)))
         else:

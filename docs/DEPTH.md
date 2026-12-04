@@ -27,4 +27,6 @@ AI/ML - 搜索与推荐。词典版本 → 布卷倒排匹配 → 材质和针�
 | TRAP-45 | 全角字符和组合重音混排 | 存储到原文字符区间的映射 | `src/wardrobetrim/atelier_terms/phrases.py` | `tests/test_atelier_terms.py::TestQueryUnderstanding::test_normalized_phrase_keeps_original_unicode_span` |
 | TRAP-50 | 通道的原始得分尺度不同 | 按名次归并保留来源 | `src/wardrobetrim/weave_lookup/matching.py` | `tests/test_weave_lookup.py::TestCandidateDiscovery::test_lane_scale_invariant_and_derived_from_ranks` |
 | TRAP-53 | 长短查询混跑导致上下文串扰 | 每次检索单独处理请求的候选与上下文 | `src/wardrobetrim/weave_lookup/service.py` | `tests/test_weave_lookup.py::TestCandidateDiscovery::test_mixed_query_sequence_does_not_poison_the_recall` |
-| TRAP-54 | 授权窗口或上游版本变化 | 拒绝旧回执的回读与复用 | `src/wardrobetrim/pickup_slip/audit.py` | `tests/test_pickup_slip.py::TestReceiptGuard::test_reverification_rejects_changed_document_window` |
+| TRAP-54 | 授权窗口或上游版本变化 | 首选拼配或可见窗口变化后拒绝旧回执；仅布卷账/巡测补录排位变动而首选拼配未变时沿用旧签 | `src/wardrobetrim/pickup_slip/audit.py` | `tests/test_pickup_slip.py::TestSlipSurvivesUntilBundleChanges` |
+| TRAP-60 | 长短不一的各段拼配 | 每段按原长单独裁下，任一卷合计超出可领容量则整套作废 | `src/wardrobetrim/allotment/selection.py` | `tests/test_allotment.py::TestBundlePlanning` |
+| TRAP-61 | 残卷优先与整卷同色的取舍 | 先少开卷使补丁同色，同等卷数再让残卷先耗尽 | `src/wardrobetrim/allotment/selection.py` | `tests/test_allotment.py::TestBundlePlanning::test_remnant_roll_is_finished_before_a_fresh_roll` |

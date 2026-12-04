@@ -58,6 +58,12 @@
       "min": 1,
       "max": 120
     },
+    "lengths_cm": {
+      "type": "list",
+      "min": 1,
+      "max": 40000,
+      "size": 120
+    },
     "single_roll": {
       "type": "number",
       "min": 0,
